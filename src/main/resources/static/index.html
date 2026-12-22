@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Wallet</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a class="brand" href="/">✦ SkillWallet</a>
+
+        <nav>
+            <a href="#explore">Explore</a>
+            <a href="#teach">Teach</a>
+            <a href="#requests">Requests</a>
+            <a href="#profile">Profile</a>
+        </nav>
+
+        <div id="account">
+            <button onclick="showAuth()">Login</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div>
+                <span class="eyebrow">LEARN • TEACH • EXCHANGE</span>
+
+                <h1>
+                    Your skills are<br>
+                    <em>worth sharing.</em>
+                </h1>
+
+                <p>
+                    Connect with people, exchange knowledge
+                    and grow together.
+                </p>
+
+                <button onclick="showAuth()">Get started</button>
+            </div>
+
+            <div class="hero-card">
+                <div class="orb">✦</div>
+
+                <h3>Knowledge has value.</h3>
+
+                <p>
+                    Share what you know.
+                    Learn what you love.
+                </p>
+
+                <div class="stats">
+                    <span><b>01</b> Teach</span>
+                    <span><b>02</b> Connect</span>
+                    <span><b>03</b> Grow</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOGIN AND REGISTER -->
+        <section id="auth" class="panel hidden">
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">WELCOME</span>
+                    <h2>Join Skill Wallet</h2>
+                </div>
+
+                <button class="light" onclick="hideAuth()">Close</button>
+            </div>
+
+            <div class="auth-grid">
+
+                <!-- REGISTER -->
+                <div>
+                    <h3>Create account</h3>
+
+                    <input
+                        id="regName"
+                        type="text"
+                        placeholder="Full name"
+                        autocomplete="name"
+                    >
+
+                    <input
+                        id="regEmail"
+                        type="email"
+                        placeholder="Email"
+                        autocomplete="email"
+                    >
+
+                    <input
+                        id="regPassword"
+                        type="password"
+                        placeholder="Password (minimum 8 characters)"
+                        autocomplete="new-password"
+                    >
+
+                    <button onclick="register()">
+                        Create account
+                    </button>
+                </div>
+
+                <!-- LOGIN -->
+                <div>
+                    <h3>Already a member?</h3>
+
+                    <input
+                        id="loginEmail"
+                        type="email"
+                        placeholder="Email"
+                        autocomplete="email"
+                    >
+
+                    <input
+                        id="loginPassword"
+                        type="password"
+                        placeholder="Password"
+                        autocomplete="current-password"
+                    >
+
+                    <button onclick="login()">Login</button>
+
+                    <a
+                        class="google"
+                        href="/oauth2/authorization/google"
+                    >
+                        G Continue with Google
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- OTP VERIFICATION -->
+            <!-- app.js dynamically creates this panel after registration -->
+
+            <p class="hint">
+                Create an account or login to start sharing skills.
+                New accounts must verify their email before login.
+            </p>
+
+        </section>
+
+        <!-- EXPLORE SKILLS -->
+        <section id="explore" class="section">
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">DISCOVER</span>
+                    <h2>Explore skills</h2>
+
+                    <p>
+                        Find someone who can teach you something new.
+                    </p>
+                </div>
+
+                <input
+                    id="search"
+                    placeholder="Search Java, design, music..."
+                    oninput="loadSkills()"
+                >
+            </div>
+
+            <div id="skills" class="cards"></div>
+        </section>
+
+        <!-- SHARE SKILL -->
+        <section id="teach" class="section panel">
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">GIVE KNOWLEDGE</span>
+                    <h2>Share a skill</h2>
+
+                    <p>
+                        Help someone learn what you know.
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-row">
+
+                <input
+                    id="skillTitle"
+                    placeholder="Skill name (e.g. Java)"
+                >
+
+                <input
+                    id="skillCategory"
+                    placeholder="Category"
+                >
+
+                <select id="skillLevel">
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+
+            </div>
+
+            <textarea
+                id="skillDescription"
+                placeholder="Describe what you can teach, topics covered, and your approach..."
+            ></textarea>
+
+            <button onclick="addSkill()">Publish skill</button>
+
+        </section>
+
+        <!-- REQUESTS AND SESSIONS -->
+        <section id="requests" class="section">
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">YOUR CONNECTIONS</span>
+                    <h2>Learning requests</h2>
+
+                    <p>
+                        Manage your learning connections and sessions.
+                    </p>
+                </div>
+
+                <button class="light" onclick="loadRequests()">
+                    Refresh
+                </button>
+            </div>
+
+            <div id="requestsList" class="request-list">
+                <p class="hint">
+                    Your requests will appear here.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile" class="section panel">
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">YOUR SPACE</span>
+                    <h2>Profile & wallet</h2>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+
+                <div>
+                    <input
+                        id="profileBio"
+                        placeholder="A little about you"
+                    >
+
+                    <input
+                        id="teachSkills"
+                        placeholder="Skills you teach"
+                    >
+
+                    <input
+                        id="learnSkills"
+                        placeholder="Skills you want to learn"
+                    >
+
+                    <button onclick="saveProfile()">
+                        Save profile
+                    </button>
+                </div>
+
+                <div class="wallet">
+                    <span>YOUR LEARNING WALLET</span>
+
+                    <strong id="points">10</strong>
+
+                    <small>learning points</small>
+
+                    <p>
+                        Points are a starter credit system.
+                        Agree on exchange terms before a real session.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="section">
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">STAY IN THE LOOP</span>
+                    <h2>Notifications</h2>
+                </div>
+
+                <button class="light" onclick="loadNotifications()">
+                    Refresh
+                </button>
+            </div>
+
+            <div id="notifications" class="request-list">
+                <p class="hint">
+                    Your notifications will appear here.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            Skill Wallet
+
+            <span>
+                Built to make knowledge shareable.
+            </span>
+        </footer>
+
+    </main>
+
+    <!-- PERSONAL CHAT MODAL -->
+    <div id="chatModal" class="modal hidden">
+
+        <div class="chatbox">
+
+            <div class="section-head">
+                <h2>Personal chat</h2>
+
+                <button class="light" onclick="closeChat()">
+                    Close
+                </button>
+            </div>
+
+            <div id="chatMessages" class="messages"></div>
+
+            <div class="chat-send">
+                <input
+                    id="chatInput"
+                    placeholder="Ask about topics, timings or learning process..."
+                >
+
+                <button onclick="sendMessage()">Send</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TOAST MESSAGE -->
+    <div id="toast" class="toast"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="/js/app.js"></script>
+
+</body>
+</html>
